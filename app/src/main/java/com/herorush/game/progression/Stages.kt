@@ -78,7 +78,7 @@ object StageGenerator {
             if (isBoss && w == waveCount - 1) {
                 WaveDef(listOf(SpawnGroup(EnemyKind.BOSS, 1), SpawnGroup(EnemyKind.SLIME, 2 + chapter)), spawnInterval = 1.6)
             } else {
-                val total = 5 + w * 2 + number / 2 + min(chapter, 4)
+                val total = 5 + w * 2 + number / 3 + min(chapter, 4)
                 val tanks = if (number >= 4 || chapter > 1) {
                     max((total * (0.1 + 0.02 * w)).toInt(), if (w >= 1) 1 else 0)
                 } else 0
@@ -89,7 +89,7 @@ object StageGenerator {
                     if (runners > 0) add(SpawnGroup(EnemyKind.RUNNER, runners))
                     if (tanks > 0) add(SpawnGroup(EnemyKind.TANK, tanks))
                 }
-                val interval = max(0.35, 1.0 - 0.06 * w - 0.03 * number - 0.03 * (chapter - 1))
+                val interval = max(0.35, 1.0 - 0.06 * w - 0.02 * number - 0.03 * (chapter - 1))
                 WaveDef(groups, interval)
             }
         }

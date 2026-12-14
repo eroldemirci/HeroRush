@@ -1,5 +1,6 @@
 package com.herorush.game.progression
 
+import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
@@ -29,18 +30,27 @@ object Balance {
     const val DEFENSE_K = 100.0
 
     // --- Enemy scaling per global stage index (0-based) -------------------------------------
-    const val ENEMY_HP_GROWTH = 1.12
-    const val ENEMY_DAMAGE_GROWTH = 1.08
-    const val ENEMY_COIN_GROWTH = 1.07
+    // Growth per stage, by chapter (index 0 = chapter 1; the last value repeats for later chapters).
+    // Steep early, where the player's power also grows fast (cheap first upgrade levels), then gentle,
+    // because meta/item value is linear while costs are exponential, so late player power grows only
+    // ~1.04-1.05x/stage; enemy HP must not outgrow that or a wall appears (old flat 1.12 walled at 4-6).
+    // Damage growth ≈ 1 + 0.65 × (HP growth − 1).
+    val ENEMY_HP_GROWTH_BY_CHAPTER = listOf(1.16, 1.14, 1.11, 1.085, 1.07, 1.055, 1.05, 1.045)
+    val ENEMY_DAMAGE_GROWTH_BY_CHAPTER = listOf(1.104, 1.091, 1.072, 1.055, 1.046, 1.036, 1.033, 1.029)
+    const val ENEMY_COIN_GROWTH = 1.10
 
     // --- Rewards ------------------------------------------------------------------------------
     const val STAGE_CLEAR_COINS = 40.0
-    const val STAGE_CLEAR_GROWTH = 1.10
+    const val STAGE_CLEAR_GROWTH = 1.11
     const val BOSS_CLEAR_MULTIPLIER = 3.0
     const val REPLAY_REWARD_FACTOR = 0.5
 
-    /** Power needed grows with sqrt(hpGrowth × dmgGrowth) because power = sqrt(dps × ehp). */
-    val POWER_GROWTH = sqrt(ENEMY_HP_GROWTH * ENEMY_DAMAGE_GROWTH)
+    // --- Recommended power: recommended = BASE × enemyHpMultiplier^EXPONENT ---------------------
+    // Calibrated from the bot simulation (BalanceSimulationTest): the greedy bot wins at a median of
+    // ~0.93-1.19x this value in chapters 1-5. Power tracks enemy HP sub-linearly (exponent < 1) because
+    // power = sqrt(dps × ehp) and enemy damage grows slower than enemy HP.
+    const val RECOMMENDED_POWER_BASE = 550.0
+    const val RECOMMENDED_POWER_HP_EXPONENT = 0.68
 
     fun clamp(type: StatType, value: Double): Double = when (type) {
         StatType.CRIT_CHANCE -> value.coerceIn(0.0, MAX_CRIT_CHANCE)
@@ -59,14 +69,20 @@ object Balance {
     /** One number that summarises offence and defence; shown in UI and compared to [recommendedPower]. */
     fun powerScore(stats: Stats): Int = (sqrt(dps(stats) * effectiveHp(stats)) * 10.0).roundToInt()
 
-    fun enemyHpMultiplier(stageIndex: Int) = ENEMY_HP_GROWTH.pow(stageIndex)
-    fun enemyDamageMultiplier(stageIndex: Int) = ENEMY_DAMAGE_GROWTH.pow(stageIndex)
+    private fun byChapter(table: List<Double>, stageIndex: Int) =
+        table[min(stageIndex / StageGenerator.STAGES_PER_CHAPTER, table.size - 1)]
+
+    /** Enemy HP growth applied when going from [stageIndex] to the next stage. */
+    fun hpGrowthAt(stageIndex: Int) = byChapter(ENEMY_HP_GROWTH_BY_CHAPTER, stageIndex)
+    fun damageGrowthAt(stageIndex: Int) = byChapter(ENEMY_DAMAGE_GROWTH_BY_CHAPTER, stageIndex)
+
+    fun enemyHpMultiplier(stageIndex: Int) = (0 until stageIndex).fold(1.0) { m, i -> m * hpGrowthAt(i) }
+    fun enemyDamageMultiplier(stageIndex: Int) = (0 until stageIndex).fold(1.0) { m, i -> m * damageGrowthAt(i) }
     fun enemyCoinMultiplier(stageIndex: Int) = ENEMY_COIN_GROWTH.pow(stageIndex)
 
     fun clearReward(stageIndex: Int, isBoss: Boolean): Long =
         (STAGE_CLEAR_COINS * STAGE_CLEAR_GROWTH.pow(stageIndex) * (if (isBoss) BOSS_CLEAR_MULTIPLIER else 1.0)).roundToLong()
 
-    private val basePower by lazy { powerScore(StatCalculator.compute(BASE_STATS, emptyList())) }
-
-    fun recommendedPower(stageIndex: Int): Int = (basePower * POWER_GROWTH.pow(stageIndex)).roundToInt()
+    fun recommendedPower(stageIndex: Int): Int =
+        (RECOMMENDED_POWER_BASE * enemyHpMultiplier(stageIndex).pow(RECOMMENDED_POWER_HP_EXPONENT)).roundToInt()
 }
