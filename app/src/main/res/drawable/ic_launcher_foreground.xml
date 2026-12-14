@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round little knight with a magic orb: same shapes as HeroPainter. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- orb glow + orb -->
+    <path android:fillColor="#557DF9FF" android:pathData="M54,22m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0" />
+    <path android:fillColor="#FF7DF9FF" android:pathData="M54,22m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <!-- cape -->
+    <path android:fillColor="#FFB0304A" android:pathData="M40,52 L68,52 L74,82 L34,82 Z" />
+    <!-- body -->
+    <path android:fillColor="#FF4A8FE7" android:pathData="M54,60m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" />
+    <!-- visor -->
+    <path android:fillColor="#FF101A36" android:pathData="M42,50 L66,50 A6,6 0 0 1 66,62 L42,62 A6,6 0 0 1 42,50 Z" />
+    <!-- eyes -->
+    <path android:fillColor="#FF8FF7FF" android:pathData="M46,53 h5 v6 h-5 Z M57,53 h5 v6 h-5 Z" />
+    <!-- plume -->
+    <path android:fillColor="#FFFF5A6E" android:pathData="M54,30 C58,34 58,40 54,42 C50,40 50,34 54,30 Z" />
+    <!-- belt -->
+    <path android:fillColor="#FFFFC94A" android:pathData="M50,68 h8 v6 h-8 Z" />
+</vector>
