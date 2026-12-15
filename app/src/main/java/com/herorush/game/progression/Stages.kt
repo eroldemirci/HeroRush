@@ -5,31 +5,29 @@ import kotlin.math.min
 import kotlin.random.Random
 
 enum class EnemyKind(
-    val displayName: String,
     val baseHp: Double,
     val baseDamage: Double,
     val speed: Float,
     val radius: Float,
     val coins: Double,
 ) {
-    SLIME("Balçık", 30.0, 10.0, 70f, 38f, 2.0),
-    RUNNER("Koşucu", 18.0, 8.0, 135f, 30f, 2.0),
-    TANK("Kaya Dev", 110.0, 25.0, 42f, 58f, 5.0),
-    BOSS("Bölüm Patronu", 1400.0, 40.0, 26f, 105f, 60.0),
+    SLIME(30.0, 10.0, 70f, 38f, 2.0),
+    RUNNER(18.0, 8.0, 135f, 30f, 2.0),
+    TANK(110.0, 25.0, 42f, 58f, 5.0),
+    BOSS(1400.0, 40.0, 26f, 105f, 60.0),
 }
 
 /** Colours are ARGB longs so this file stays free of Android/Compose imports. */
 enum class ChapterTheme(
-    val label: String,
     val far: Long,
     val near: Long,
     val detail: Long,
     val accent: Long,
 ) {
-    MEADOW("Yeşil Çayır", 0xFF2E6B45, 0xFF6DBA5F, 0xFF3F8C44, 0xFFD8F7A0),
-    DESERT("Kızıl Çöl", 0xFF9C5A22, 0xFFE8BE72, 0xFFC08A43, 0xFFFFE7A8),
-    GLACIER("Buz Vadisi", 0xFF34598C, 0xFFBFE3F2, 0xFF86B8DA, 0xFFFFFFFF),
-    VOLCANO("Lav Dağı", 0xFF22090D, 0xFF6E2A1F, 0xFF3A1714, 0xFFFF7A3D),
+    MEADOW(0xFF2E6B45, 0xFF6DBA5F, 0xFF3F8C44, 0xFFD8F7A0),
+    DESERT(0xFF9C5A22, 0xFFE8BE72, 0xFFC08A43, 0xFFFFE7A8),
+    GLACIER(0xFF34598C, 0xFFBFE3F2, 0xFF86B8DA, 0xFFFFFFFF),
+    VOLCANO(0xFF22090D, 0xFF6E2A1F, 0xFF3A1714, 0xFFFF7A3D),
 }
 
 data class SpawnGroup(val kind: EnemyKind, val count: Int)

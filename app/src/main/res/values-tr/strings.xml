@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Türkçe arayüz metinleri. Anahtarlar values/strings.xml ile birebir aynı olmalı. -->
+<resources>
+    <!-- Menü sekmeleri -->
+    <string name="tab_battle">Savaş</string>
+    <string name="tab_heroes">Karakter</string>
+    <string name="tab_upgrades">Gelişim</string>
+    <string name="tab_bag">Çanta</string>
+
+    <!-- Ortak -->
+    <string name="level_short">Sv.%1$d</string>
+    <string name="max_level">MAKS</string>
+    <string name="main_menu">ANA MENÜ</string>
+    <string name="stage_title">Aşama %1$s</string>
+    <string name="percent_value">%%%1$s</string>
+    <string name="per_second_value">%1$s/sn</string>
+    <string name="bonus_line">%1$s %2$s</string>
+
+    <!-- Savaş sekmesi -->
+    <string name="chapter_title">BÖLÜM %1$d</string>
+    <string name="boss_tag">👑 PATRON</string>
+    <plurals name="wave_count">
+        <item quantity="one">%d dalga</item>
+        <item quantity="other">%d dalga</item>
+    </plurals>
+    <string name="stage_info">%1$s · ödül %2$s altın</string>
+    <string name="recommended">Önerilen</string>
+    <string name="fight">SAVAŞ!</string>
+
+    <!-- Bölüm temaları -->
+    <string name="theme_meadow">Yeşil Çayır</string>
+    <string name="theme_desert">Kızıl Çöl</string>
+    <string name="theme_glacier">Buz Vadisi</string>
+    <string name="theme_volcano">Lav Dağı</string>
+
+    <!-- Gelişim sekmesi -->
+    <string name="hero_stats_title">KAHRAMAN</string>
+    <string name="hero_summary">Hasar/sn %1$s · Etkin can %2$s</string>
+    <string name="defense_reduction">Defans hasarı %1$s azaltır</string>
+
+    <!-- Statlar -->
+    <string name="stat_attack">Güç</string>
+    <string name="stat_defense">Defans</string>
+    <string name="stat_attack_speed">Saldırı Hızı</string>
+    <string name="stat_max_hp">Can</string>
+    <string name="stat_crit_chance">Kritik Şansı</string>
+    <string name="stat_crit_damage">Kritik Hasarı</string>
+    <string name="stat_coin_bonus">Altın Bonusu</string>
+
+    <!-- Kalıcı geliştirmeler -->
+    <string name="upgrade_power">Kas Gücü</string>
+    <string name="upgrade_defense">Çelik Deri</string>
+    <string name="upgrade_attack_speed">Çevik Eller</string>
+    <string name="upgrade_vitality">Dayanıklılık</string>
+    <string name="upgrade_crit_chance">Keskin Göz</string>
+    <string name="upgrade_crit_damage">Ölümcül Vuruş</string>
+    <string name="upgrade_greed">Hazine Avcısı</string>
+
+    <!-- Çanta sekmesi -->
+    <string name="equipped_title">KUŞANILANLAR</string>
+    <string name="bag_title">ÇANTA (%1$d)</string>
+    <string name="item_meta">%1$s · %2$s · Sv.%3$d/%4$d</string>
+    <string name="power_diff">Güç %1$s</string>
+    <string name="equip">KUŞAN</string>
+    <string name="sell">SAT +%1$s</string>
+
+    <!-- Nadirlik ve yuvalar -->
+    <string name="rarity_common">Sıradan</string>
+    <string name="rarity_rare">Nadir</string>
+    <string name="rarity_epic">Destansı</string>
+    <string name="rarity_legendary">Efsanevi</string>
+    <string name="slot_weapon">Silah</string>
+    <string name="slot_armor">Zırh</string>
+    <string name="slot_ring">Yüzük</string>
+
+    <!-- Eşyalar -->
+    <string name="item_sling">Çatal Sapan</string>
+    <string name="item_hunter_bow">Avcı Yayı</string>
+    <string name="item_star_staff">Yıldız Asası</string>
+    <string name="item_leather_vest">Deri Yelek</string>
+    <string name="item_iron_plate">Demir Göğüslük</string>
+    <string name="item_dragon_scale">Ejder Pulu</string>
+    <string name="item_lucky_ring">Şans Yüzüğü</string>
+    <string name="item_gold_seal">Altın Mühür</string>
+    <string name="item_fury_band">Öfke Halkası</string>
+
+    <!-- Savaş ekranı -->
+    <string name="wave_banner">DALGA %1$d/%2$d</string>
+    <string name="boss_incoming">PATRON GELİYOR!</string>
+    <string name="get_ready">Hazırlan!</string>
+    <string name="paused">DURAKLATILDI</string>
+    <string name="resume">DEVAM ET</string>
+    <string name="quit_warning">Çıkarsan bu koşudaki altınlar kaybolur</string>
+    <string name="wave_cleared">DALGA TEMİZLENDİ!</string>
+    <string name="pick_a_power">Bir güç seç</string>
+    <string name="victory">ZAFER!</string>
+    <string name="defeat">YENİLDİN</string>
+    <plurals name="enemy_count">
+        <item quantity="one">%d düşman</item>
+        <item quantity="other">%d düşman</item>
+    </plurals>
+    <string name="result_summary">Aşama %1$s · %2$s</string>
+    <string name="first_clear_bonus">İlk zafer bonusu: +%1$s</string>
+    <string name="replay_reward">Tekrar ödülü: +%1$s</string>
+    <string name="new_item">YENİ EŞYA!</string>
+    <string name="power_compare">Önerilen güç: %1$s\nSenin gücün: %2$s</string>
+    <string name="next_stage">SONRAKİ AŞAMA</string>
+    <string name="power_up">GÜÇLEN</string>
+    <string name="play_again">TEKRAR OYNA</string>
+
+    <!-- Koşu güçleri -->
+    <string name="perk_power_shot">Keskin Atış</string>
+    <string name="perk_power_shot_desc" formatted="false">+%25 hasar</string>
+    <string name="perk_rapid_fire">Seri Atış</string>
+    <string name="perk_rapid_fire_desc" formatted="false">+%20 saldırı hızı</string>
+    <string name="perk_multishot">Çoklu Atış</string>
+    <string name="perk_multishot_desc">+1 mermi</string>
+    <string name="perk_pierce">Delici Ok</string>
+    <string name="perk_pierce_desc">Mermiler +1 düşmanı deler</string>
+    <string name="perk_lucky">Şanslı Göz</string>
+    <string name="perk_lucky_desc" formatted="false">+%10 kritik şansı</string>
+    <string name="perk_second_wind">İkinci Nefes</string>
+    <string name="perk_second_wind_desc" formatted="false">%40 can yenile, +%10 maks can</string>
+    <string name="perk_frost">Buz Aurası</string>
+    <string name="perk_frost_desc" formatted="false">Düşmanlar %15 yavaşlar</string>
+
+    <!-- Karakter sekmesi -->
+    <string name="heroes_title">KAHRAMANLAR</string>
+    <string name="heroes_note">Sadece görünüm: tüm kahramanların gücü aynı.</string>
+    <string name="cape_color">Pelerin rengi</string>
+    <string name="select">SEÇ</string>
+    <string name="selected">SEÇİLİ</string>
+    <string name="hero_arin_tagline">Parlak zırhlı küre şövalyesi</string>
+    <string name="hero_lyra_tagline">Yıldızlara bakan çırak büyücü</string>
+    <string name="hero_kai_tagline">Derin ormanların sessiz korucusu</string>
+    <string name="hero_mira_tagline">Korkusuz kanatlı muhafız</string>
+    <string name="hero_zeph_tagline">İlk vuran gölge</string>
+    <string name="hero_nova_tagline">Kayan yıldızların prensesi</string>
+
+    <!-- Ayarlar -->
+    <string name="settings_title">AYARLAR</string>
+    <string name="language">Dil</string>
+    <string name="language_system">Sistem dili</string>
+    <string name="close">KAPAT</string>
+</resources>

@@ -28,9 +28,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.herorush.game.R
 import com.herorush.game.progression.Balance
 import com.herorush.game.progression.MetaUpgradeDef
 import com.herorush.game.progression.MetaUpgrades
@@ -42,6 +44,11 @@ import com.herorush.game.ui.components.GameButton
 import com.herorush.game.ui.components.ShadowText
 import com.herorush.game.ui.components.compact
 import com.herorush.game.ui.components.darken
+import com.herorush.game.ui.i18n.describeModifier
+import com.herorush.game.ui.i18n.formatStat
+import com.herorush.game.ui.i18n.nameRes
+import com.herorush.game.ui.i18n.percentText
+import com.herorush.game.ui.i18n.upgradeName
 import com.herorush.game.ui.theme.GameColors
 import kotlinx.coroutines.launch
 
@@ -71,9 +78,9 @@ fun HeroTab(profile: PlayerProfile, onBuy: (String) -> Boolean) {
                     .background(GameColors.Panel)
                     .padding(14.dp),
             ) {
-                Text("KAHRAMAN", color = GameColors.Gold, fontSize = 20.sp, fontWeight = FontWeight.Black, style = ShadowText)
+                Text(stringResource(R.string.hero_stats_title), color = GameColors.Gold, fontSize = 20.sp, fontWeight = FontWeight.Black, style = ShadowText)
                 Text(
-                    "Hasar/sn ${Balance.dps(stats).toLong().compact()} · Etkin can ${Balance.effectiveHp(stats).toLong().compact()}",
+                    stringResource(R.string.hero_summary, Balance.dps(stats).toLong().compact(), Balance.effectiveHp(stats).toLong().compact()),
                     color = GameColors.TextDim, fontSize = 13.sp,
                 )
                 Spacer(Modifier.size(8.dp))
@@ -83,8 +90,8 @@ fun HeroTab(profile: PlayerProfile, onBuy: (String) -> Boolean) {
                             Row(Modifier.weight(1f).padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(stat.icon, fontSize = 14.sp)
                                 Spacer(Modifier.width(6.dp))
-                                Text(stat.label, color = GameColors.TextDim, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                                Text(stat.format(stats[stat]), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                Text(stringResource(stat.nameRes()), color = GameColors.TextDim, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                                Text(formatStat(stat, stats[stat]), color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                 Spacer(Modifier.width(12.dp))
                             }
                         }
@@ -92,7 +99,7 @@ fun HeroTab(profile: PlayerProfile, onBuy: (String) -> Boolean) {
                     }
                 }
                 Text(
-                    "Defans hasarı %${(Balance.damageReduction(stats.defense) * 100).toInt()} azaltır",
+                    stringResource(R.string.defense_reduction, percentText((Balance.damageReduction(stats.defense) * 100).toInt().toString())),
                     color = GameColors.TextDim, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp),
                 )
             }
@@ -130,17 +137,17 @@ private fun UpgradeCard(def: MetaUpgradeDef, level: Int, coins: Long, onBuy: () 
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(def.name, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Black)
+                Text(upgradeName(def.id), color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Black)
                 Spacer(Modifier.width(6.dp))
-                Text("Sv.$level", color = color, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.level_short, level), color = color, fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
-            val now = if (level == 0) "—" else def.modifier(level).describe()
-            val next = if (maxed) "MAKS" else def.modifier(level + 1).describe()
+            val now = if (level == 0) "—" else describeModifier(def.modifier(level))
+            val next = if (maxed) stringResource(R.string.max_level) else describeModifier(def.modifier(level + 1))
             Text(now, color = GameColors.TextDim, fontSize = 12.sp)
             if (!maxed) Text("→ $next", color = GameColors.Green, fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
         if (maxed) {
-            Text("MAKS", color = GameColors.Gold, fontWeight = FontWeight.Black)
+            Text(stringResource(R.string.max_level), color = GameColors.Gold, fontWeight = FontWeight.Black)
         } else {
             GameButton(
                 text = cost.compact(),

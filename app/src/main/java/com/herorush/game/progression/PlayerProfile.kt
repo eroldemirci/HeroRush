@@ -12,6 +12,10 @@ data class PlayerProfile(
     val highestCleared: Int = -1,
     val nextItemUid: Long = 1,
     val totalKills: Long = 0,
+    /** Bought heroes. Free heroes are owned without being listed here. */
+    val ownedHeroes: Set<String> = emptySet(),
+    val selectedHero: String = HeroCatalog.DEFAULT_ID,
+    val capeColor: Int = 0,
 ) {
     /** The furthest stage the player may start. */
     val nextStage: Int get() = highestCleared + 1
@@ -20,6 +24,7 @@ data class PlayerProfile(
     fun item(uid: Long): OwnedItem? = inventory.firstOrNull { it.uid == uid }
     fun isEquipped(uid: Long): Boolean = equipped.containsValue(uid)
     fun canPlay(stageIndex: Int): Boolean = stageIndex in 0..nextStage
+    fun ownsHero(id: String): Boolean = HeroCatalog.byId(id)?.let { it.isFree || id in ownedHeroes } ?: false
 
     companion object {
         fun starter() = PlayerProfile(

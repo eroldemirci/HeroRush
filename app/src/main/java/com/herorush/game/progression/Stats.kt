@@ -1,24 +1,17 @@
 package com.herorush.game.progression
 
-import java.util.Locale
-import kotlin.math.roundToInt
-
-/** Every number that describes the hero. Order matters only for display. */
-enum class StatType(val label: String, val icon: String, val isPercent: Boolean) {
-    ATTACK("Güç", "⚔️", false),
-    DEFENSE("Defans", "🛡️", false),
-    ATTACK_SPEED("Saldırı Hızı", "⚡", false),
-    MAX_HP("Can", "❤️", false),
-    CRIT_CHANCE("Kritik Şansı", "🎯", true),
-    CRIT_DAMAGE("Kritik Hasarı", "💥", true),
-    COIN_BONUS("Altın Bonusu", "💰", true);
-
-    /** Formats a final stat value ("46", "2.40/sn", "%15"). */
-    fun format(value: Double): String = when {
-        isPercent -> "%" + (value * 100).roundToInt()
-        this == ATTACK_SPEED -> String.format(Locale.US, "%.2f/sn", value)
-        else -> value.roundToInt().toString()
-    }
+/**
+ * Every number that describes the hero. Order matters only for display.
+ * Names and number formatting are UI concerns: see `ui/i18n/GameText.kt`.
+ */
+enum class StatType(val icon: String, val isPercent: Boolean) {
+    ATTACK("⚔️", false),
+    DEFENSE("🛡️", false),
+    ATTACK_SPEED("⚡", false),
+    MAX_HP("❤️", false),
+    CRIT_CHANCE("🎯", true),
+    CRIT_DAMAGE("💥", true),
+    COIN_BONUS("💰", true),
 }
 
 /**
@@ -26,20 +19,7 @@ enum class StatType(val label: String, val icon: String, val isPercent: Boolean)
  * Final value = (base + Σflat) × (1 + Σpercent), then clamped by [Balance.clamp].
  * `flat` for percent stats is a fraction (0.02 = +2 percentage points).
  */
-data class StatModifier(val stat: StatType, val flat: Double = 0.0, val percent: Double = 0.0) {
-    fun describe(): String {
-        val parts = mutableListOf<String>()
-        if (flat != 0.0) {
-            parts += if (stat.isPercent) "+%" + formatNumber(flat * 100) else "+" + formatNumber(flat)
-        }
-        if (percent != 0.0) parts += "+%" + formatNumber(percent * 100)
-        return parts.joinToString(" ") + " " + stat.label
-    }
-}
-
-internal fun formatNumber(v: Double): String =
-    if (v >= 10 || v == v.roundToInt().toDouble()) v.roundToInt().toString()
-    else String.format(Locale.US, "%.1f", v)
+data class StatModifier(val stat: StatType, val flat: Double = 0.0, val percent: Double = 0.0)
 
 /** Immutable, fully resolved stat sheet. */
 data class Stats(private val values: Map<StatType, Double>) {

@@ -42,12 +42,14 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.herorush.game.R
 import com.herorush.game.progression.OwnedItem
 import com.herorush.game.progression.Rarity
 import com.herorush.game.ui.theme.GameColors
@@ -203,7 +205,7 @@ fun ItemTile(item: OwnedItem, modifier: Modifier = Modifier, equipped: Boolean =
     ) {
         Text(item.def.icon, fontSize = (size.value * 0.45f).sp)
         Text(
-            "Sv.${item.level}",
+            stringResource(R.string.level_short, item.level),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 3.dp),

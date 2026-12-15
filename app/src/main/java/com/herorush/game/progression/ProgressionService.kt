@@ -8,6 +8,7 @@ sealed interface PurchaseResult {
     data object NotEnoughCoins : PurchaseResult
     data object MaxLevel : PurchaseResult
     data object NotFound : PurchaseResult
+    data object AlreadyOwned : PurchaseResult
 }
 
 /**
@@ -68,6 +69,31 @@ object ProgressionService {
         if (profile.isEquipped(uid)) return profile
         return profile.copy(coins = profile.coins + ItemMath.sellValue(item), inventory = profile.inventory - item)
     }
+
+    /** Buys a hero and selects it. */
+    fun buyHero(profile: PlayerProfile, id: String): PurchaseResult {
+        val def = HeroCatalog.byId(id) ?: return PurchaseResult.NotFound
+        if (profile.ownsHero(id)) return PurchaseResult.AlreadyOwned
+        if (profile.coins < def.cost) return PurchaseResult.NotEnoughCoins
+        return PurchaseResult.Success(
+            profile.copy(coins = profile.coins - def.cost, ownedHeroes = profile.ownedHeroes + id, selectedHero = id),
+        )
+    }
+
+    /** Selects an owned hero; anything else leaves the profile unchanged. */
+    fun selectHero(profile: PlayerProfile, id: String): PlayerProfile =
+        if (profile.ownsHero(id)) profile.copy(selectedHero = id) else profile
+
+    fun selectCapeColor(profile: PlayerProfile, index: Int): PlayerProfile =
+        if (index in 0 until HeroCatalog.CAPE_COLOR_COUNT) profile.copy(capeColor = index) else profile
+
+    /** Repairs a loaded profile: unknown heroes (e.g. from a newer build) fall back to the default. */
+    fun sanitize(profile: PlayerProfile): PlayerProfile = profile.copy(
+        inventory = profile.inventory.filter { ItemCatalog.contains(it.defId) },
+        ownedHeroes = profile.ownedHeroes.filter { HeroCatalog.contains(it) }.toSet(),
+        selectedHero = if (profile.ownsHero(profile.selectedHero)) profile.selectedHero else HeroCatalog.DEFAULT_ID,
+        capeColor = profile.capeColor.coerceIn(0, HeroCatalog.CAPE_COLOR_COUNT - 1),
+    )
 
     fun isFirstClear(profile: PlayerProfile, stageIndex: Int) = stageIndex > profile.highestCleared
 

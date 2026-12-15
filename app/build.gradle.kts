@@ -55,6 +55,14 @@ android {
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
+
+    // The language can be changed inside the app, so every locale must ship in every install
+    // (a Play language split would leave out Turkish on an English phone and vice versa).
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
 }
 
 // Benchmarks (*Benchmark*) only run with -Pperf so the normal test run stays fast and stable.

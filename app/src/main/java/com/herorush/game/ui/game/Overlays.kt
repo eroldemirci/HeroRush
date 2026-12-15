@@ -39,11 +39,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.herorush.game.progression.ItemCatalog
+import com.herorush.game.R
 import com.herorush.game.progression.OwnedItem
 import com.herorush.game.progression.ProgressionService
 import com.herorush.game.progression.RunModifiers
@@ -57,10 +59,14 @@ import com.herorush.game.ui.components.ShadowText
 import com.herorush.game.ui.components.compact
 import com.herorush.game.ui.components.darken
 import com.herorush.game.ui.components.rarityColor
+import com.herorush.game.ui.i18n.descriptionRes
+import com.herorush.game.ui.i18n.itemName
+import com.herorush.game.ui.i18n.nameRes
+import com.herorush.game.ui.i18n.titleRes
 import com.herorush.game.ui.theme.GameColors
-import kotlinx.coroutines.delay
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlinx.coroutines.delay
 
 @Composable
 fun PerkPicker(wave: Int, choices: List<RunPerk>, mods: RunModifiers, onPick: (RunPerk) -> Unit) {
@@ -72,8 +78,8 @@ fun PerkPicker(wave: Int, choices: List<RunPerk>, mods: RunModifiers, onPick: (R
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(24.dp)) {
-            Text("DALGA TEMİZLENDİ!", color = GameColors.Gold, fontSize = 30.sp, fontWeight = FontWeight.Black, style = ShadowText)
-            Text("Bir güç seç", color = Color.White, fontSize = 16.sp, modifier = Modifier.padding(bottom = 20.dp))
+            Text(stringResource(R.string.wave_cleared), color = GameColors.Gold, fontSize = 30.sp, fontWeight = FontWeight.Black, style = ShadowText)
+            Text(stringResource(R.string.pick_a_power), color = Color.White, fontSize = 16.sp, modifier = Modifier.padding(bottom = 20.dp))
             choices.forEachIndexed { i, perk ->
                 PerkCard(perk, mods.stacksOf(perk), delayMs = i * 110L, key = wave, onPick = { onPick(perk) })
                 Spacer(Modifier.height(12.dp))
@@ -115,8 +121,8 @@ private fun PerkCard(perk: RunPerk, stacks: Int, delayMs: Long, key: Int, onPick
         ) { Text(perk.icon, fontSize = 26.sp) }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(perk.title, color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black, style = ShadowText)
-            Text(perk.description, color = GameColors.TextDim, fontSize = 14.sp)
+            Text(stringResource(perk.titleRes()), color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Black, style = ShadowText)
+            Text(stringResource(perk.descriptionRes()), color = GameColors.TextDim, fontSize = 14.sp)
         }
         if (stacks > 0) {
             Text("x$stacks", color = color, fontSize = 16.sp, fontWeight = FontWeight.Black)
@@ -193,10 +199,10 @@ fun ResultPanel(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                if (result.victory) "ZAFER!" else "YENİLDİN",
+                stringResource(if (result.victory) R.string.victory else R.string.defeat),
                 color = accent, fontSize = 40.sp, fontWeight = FontWeight.Black, style = ShadowText,
             )
-            Text("Aşama ${stage.label} · ${result.kills} düşman", color = GameColors.TextDim, fontSize = 14.sp)
+            Text(stringResource(R.string.result_summary, stage.label, pluralStringResource(R.plurals.enemy_count, result.kills, result.kills)), color = GameColors.TextDim, fontSize = 14.sp)
             Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CoinIcon(30.dp)
@@ -205,7 +211,7 @@ fun ResultPanel(
             }
             if (clearCoins > 0) {
                 Text(
-                    (if (firstClear) "İlk zafer bonusu" else "Tekrar ödülü") + ": +${clearCoins.compact()}",
+                    stringResource(if (firstClear) R.string.first_clear_bonus else R.string.replay_reward, clearCoins.compact()),
                     color = GameColors.TextDim, fontSize = 13.sp,
                 )
             }
@@ -219,12 +225,12 @@ fun ResultPanel(
                         rotationZ = (1f - itemReveal.value) * -25f
                     },
                 ) {
-                    Text("YENİ EŞYA!", color = rarityColor(drop.rarity), fontSize = 14.sp, fontWeight = FontWeight.Black)
+                    Text(stringResource(R.string.new_item), color = rarityColor(drop.rarity), fontSize = 14.sp, fontWeight = FontWeight.Black)
                     Spacer(Modifier.height(6.dp))
                     ItemTile(item, size = 84.dp)
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "${ItemCatalog.byId(drop.defId).name} · ${drop.rarity.label}",
+                        "${itemName(drop.defId)} · ${stringResource(drop.rarity.nameRes())}",
                         color = rarityColor(drop.rarity), fontSize = 15.sp, fontWeight = FontWeight.Bold,
                     )
                 }
@@ -232,19 +238,19 @@ fun ResultPanel(
             if (!result.victory) {
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    "Önerilen güç: ${stage.recommendedPower.toLong().compact()}\nSenin gücün: ${power.toLong().compact()}",
+                    stringResource(R.string.power_compare, stage.recommendedPower.toLong().compact(), power.toLong().compact()),
                     color = Color.White, fontSize = 14.sp, textAlign = TextAlign.Center,
                 )
             }
             Spacer(Modifier.height(20.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.width(240.dp)) {
                 if (result.victory) {
-                    GameButton("SONRAKİ AŞAMA", onNext, Modifier.fillMaxWidth())
+                    GameButton(stringResource(R.string.next_stage), onNext, Modifier.fillMaxWidth())
                 } else {
-                    GameButton("GÜÇLEN", onUpgrade, Modifier.fillMaxWidth(), color = GameColors.Gold, shade = GameColors.GoldDark)
+                    GameButton(stringResource(R.string.power_up), onUpgrade, Modifier.fillMaxWidth(), color = GameColors.Gold, shade = GameColors.GoldDark)
                 }
-                GameButton("TEKRAR OYNA", onRetry, Modifier.fillMaxWidth(), color = GameColors.Blue, shade = GameColors.BlueDark)
-                GameButton("ANA MENÜ", onMenu, Modifier.fillMaxWidth(), color = GameColors.PanelLight, shade = GameColors.Night)
+                GameButton(stringResource(R.string.play_again), onRetry, Modifier.fillMaxWidth(), color = GameColors.Blue, shade = GameColors.BlueDark)
+                GameButton(stringResource(R.string.main_menu), onMenu, Modifier.fillMaxWidth(), color = GameColors.PanelLight, shade = GameColors.Night)
             }
         }
     }

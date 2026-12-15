@@ -37,15 +37,19 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.herorush.game.R
 import com.herorush.game.progression.PlayerProfile
 import com.herorush.game.progression.ProgressionService
 import com.herorush.game.progression.StageGenerator
+import com.herorush.game.render.HeroLooks
 import com.herorush.game.render.HeroPainter
 import com.herorush.game.ui.components.GameButton
 import com.herorush.game.ui.components.ShadowText
@@ -53,6 +57,7 @@ import com.herorush.game.ui.components.compact
 import com.herorush.game.ui.components.darken
 import com.herorush.game.ui.components.rememberAnimationTime
 import com.herorush.game.ui.components.rememberPulse
+import com.herorush.game.ui.i18n.nameRes
 import com.herorush.game.ui.theme.GameColors
 import kotlin.math.hypot
 import kotlin.math.sin
@@ -78,13 +83,13 @@ fun BattleTab(profile: PlayerProfile, onPlay: (Int) -> Unit) {
             .padding(horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        HeroShowcase(Color(theme.far), Color(theme.near))
+        HeroShowcase(Color(theme.far), Color(theme.near), profile.selectedHero, profile.capeColor)
         Spacer(Modifier.height(12.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             ChapterArrow("◀", enabled = chapter > 1) { chapter-- }
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("BÖLÜM $chapter", color = GameColors.Gold, fontSize = 22.sp, fontWeight = FontWeight.Black, style = ShadowText)
-                Text(theme.label, color = GameColors.TextDim, fontSize = 14.sp)
+                Text(stringResource(R.string.chapter_title, chapter), color = GameColors.Gold, fontSize = 22.sp, fontWeight = FontWeight.Black, style = ShadowText)
+                Text(stringResource(theme.nameRes()), color = GameColors.TextDim, fontSize = 14.sp)
             }
             ChapterArrow("▶", enabled = chapter < maxChapter) { chapter++ }
         }
@@ -111,11 +116,11 @@ fun BattleTab(profile: PlayerProfile, onPlay: (Int) -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                Text("Aşama ${stage.label}" + if (stage.isBoss) "  👑 PATRON" else "", color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp)
-                Text("${stage.waves.size} dalga · ödül ${stage.clearReward.compact()} altın", color = GameColors.TextDim, fontSize = 13.sp)
+                Text(stringResource(R.string.stage_title, stage.label) + if (stage.isBoss) "  " + stringResource(R.string.boss_tag) else "", color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp)
+                Text(stringResource(R.string.stage_info, pluralStringResource(R.plurals.wave_count, stage.waves.size, stage.waves.size), stage.clearReward.compact()), color = GameColors.TextDim, fontSize = 13.sp)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text("Önerilen", color = GameColors.TextDim, fontSize = 12.sp)
+                Text(stringResource(R.string.recommended), color = GameColors.TextDim, fontSize = 12.sp)
                 Text("⚔️ ${stage.recommendedPower.toLong().compact()}", color = powerColor, fontWeight = FontWeight.Black, fontSize = 16.sp)
             }
         }
@@ -123,7 +128,7 @@ fun BattleTab(profile: PlayerProfile, onPlay: (Int) -> Unit) {
     }
         Spacer(Modifier.height(10.dp))
         GameButton(
-            text = "SAVAŞ!",
+            text = stringResource(R.string.fight),
             onClick = { onPlay(selected) },
             modifier = Modifier
                 .fillMaxWidth(0.8f)
@@ -153,9 +158,9 @@ private fun ChapterArrow(symbol: String, enabled: Boolean, onClick: () -> Unit) 
 
 /** Animated hero on a glowing pedestal, drawn with the same painter as in-game. */
 @Composable
-private fun HeroShowcase(far: Color, near: Color) {
+private fun HeroShowcase(far: Color, near: Color, heroId: String, capeColor: Int) {
     val time by rememberAnimationTime()
-    val painter = remember { HeroPainter() }
+    val painter = remember(heroId, capeColor) { HeroPainter(HeroLooks.of(heroId), HeroLooks.cape(capeColor)) }
     Box(
         Modifier
             .fillMaxWidth()

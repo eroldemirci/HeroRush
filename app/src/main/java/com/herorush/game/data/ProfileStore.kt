@@ -1,8 +1,8 @@
 package com.herorush.game.data
 
 import android.content.Context
-import com.herorush.game.progression.ItemCatalog
 import com.herorush.game.progression.PlayerProfile
+import com.herorush.game.progression.ProgressionService
 import kotlinx.serialization.json.Json
 
 interface ProfileStore {
@@ -18,7 +18,7 @@ class PrefsProfileStore(context: Context) : ProfileStore {
         val raw = prefs.getString(KEY, null) ?: return null
         return runCatching { json.decodeFromString<PlayerProfile>(raw) }
             .getOrNull()
-            ?.let { p -> p.copy(inventory = p.inventory.filter { ItemCatalog.contains(it.defId) }) }
+            ?.let(ProgressionService::sanitize)
     }
 
     override fun save(profile: PlayerProfile) {

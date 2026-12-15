@@ -190,3 +190,60 @@ class RunResultTest {
         assertThat(added.rarity).isEqualTo(Rarity.EPIC)
     }
 }
+
+class HeroTest {
+    @Test
+    fun `ids are unique and the default hero is free`() {
+        assertThat(HeroCatalog.all.map { it.id }).containsNoDuplicates()
+        assertThat(HeroCatalog.byId(HeroCatalog.DEFAULT_ID)!!.isFree).isTrue()
+        assertThat(HeroCatalog.all.count { !it.isFree }).isAtLeast(1)
+    }
+
+    @Test
+    fun `free heroes are owned, paid heroes are not until bought`() {
+        val p = PlayerProfile.starter()
+        HeroCatalog.all.forEach { assertThat(p.ownsHero(it.id)).isEqualTo(it.isFree) }
+        assertThat(p.ownsHero("no_such_hero")).isFalse()
+    }
+
+    @Test
+    fun `buying spends coins, owns and selects the hero`() {
+        val paid = HeroCatalog.all.first { !it.isFree }
+        val p = PlayerProfile.starter().copy(coins = paid.cost + 5)
+        val bought = (ProgressionService.buyHero(p, paid.id) as PurchaseResult.Success).profile
+        assertThat(bought.coins).isEqualTo(5)
+        assertThat(bought.ownsHero(paid.id)).isTrue()
+        assertThat(bought.selectedHero).isEqualTo(paid.id)
+        assertThat(ProgressionService.buyHero(bought, paid.id)).isEqualTo(PurchaseResult.AlreadyOwned)
+    }
+
+    @Test
+    fun `cannot buy without coins, unknown or free heroes`() {
+        val paid = HeroCatalog.all.first { !it.isFree }
+        val poor = PlayerProfile.starter().copy(coins = paid.cost - 1)
+        assertThat(ProgressionService.buyHero(poor, paid.id)).isEqualTo(PurchaseResult.NotEnoughCoins)
+        assertThat(ProgressionService.buyHero(poor, "no_such_hero")).isEqualTo(PurchaseResult.NotFound)
+        assertThat(ProgressionService.buyHero(poor, HeroCatalog.DEFAULT_ID)).isEqualTo(PurchaseResult.AlreadyOwned)
+    }
+
+    @Test
+    fun `only owned heroes and valid cape colours can be selected`() {
+        val p = PlayerProfile.starter()
+        val paid = HeroCatalog.all.first { !it.isFree }
+        val free = HeroCatalog.all.last { it.isFree }
+        assertThat(ProgressionService.selectHero(p, paid.id)).isEqualTo(p)
+        assertThat(ProgressionService.selectHero(p, free.id).selectedHero).isEqualTo(free.id)
+        assertThat(ProgressionService.selectCapeColor(p, HeroCatalog.CAPE_COLOR_COUNT - 1).capeColor).isEqualTo(HeroCatalog.CAPE_COLOR_COUNT - 1)
+        assertThat(ProgressionService.selectCapeColor(p, HeroCatalog.CAPE_COLOR_COUNT)).isEqualTo(p)
+        assertThat(ProgressionService.selectCapeColor(p, -1)).isEqualTo(p)
+    }
+
+    @Test
+    fun `sanitize repairs unknown heroes and old saves`() {
+        val broken = PlayerProfile.starter().copy(ownedHeroes = setOf("ghost"), selectedHero = "ghost", capeColor = 99)
+        val fixed = ProgressionService.sanitize(broken)
+        assertThat(fixed.ownedHeroes).isEmpty()
+        assertThat(fixed.selectedHero).isEqualTo(HeroCatalog.DEFAULT_ID)
+        assertThat(fixed.capeColor).isEqualTo(HeroCatalog.CAPE_COLOR_COUNT - 1)
+    }
+}

@@ -45,12 +45,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.herorush.game.BuildConfig
+import com.herorush.game.R
 import com.herorush.game.engine.GameWorld
 import com.herorush.game.engine.WORLD_WIDTH
 import com.herorush.game.perf.FrameStats
@@ -120,7 +122,7 @@ fun GameScreen(
             )
         }
         val textMeasurer = rememberTextMeasurer(cacheSize = 64)
-        val renderer = remember(world) { GameRenderer(textMeasurer) }
+        val renderer = remember(world) { GameRenderer(textMeasurer, profile.selectedHero, profile.capeColor) }
         val hud = remember(world) { HudState() }
         val frameStats = remember(world) { FrameStats() }
         var frame by remember { mutableLongStateOf(0L) }
@@ -278,7 +280,7 @@ private fun TopHud(
                 .padding(horizontal = 12.dp, vertical = 4.dp),
             horizontalAlignment = Alignment.End,
         ) {
-            Text("Aşama $stageLabel", color = Color.White, fontWeight = FontWeight.Black, fontSize = 14.sp, style = ShadowText)
+            Text(stringResource(R.string.stage_title, stageLabel), color = Color.White, fontWeight = FontWeight.Black, fontSize = 14.sp, style = ShadowText)
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 3.dp)) {
                 repeat(waveCount) { i ->
                     Box(
@@ -303,11 +305,11 @@ private fun TopHud(
 private fun WaveBanner(wave: Int, waveCount: Int, boss: Boolean) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            if (boss) "PATRON GELİYOR!" else "DALGA $wave/$waveCount",
+            if (boss) stringResource(R.string.boss_incoming) else stringResource(R.string.wave_banner, wave, waveCount),
             color = if (boss) GameColors.Red else Color.White,
             fontSize = 40.sp, fontWeight = FontWeight.Black, style = ShadowText,
         )
-        if (boss) Text("Hazırlan!", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, style = ShadowText)
+        if (boss) Text(stringResource(R.string.get_ready), color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold, style = ShadowText)
     }
 }
 
@@ -321,13 +323,13 @@ private fun PauseOverlay(onResume: () -> Unit, onQuit: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("DURAKLATILDI", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Black, style = ShadowText)
+            Text(stringResource(R.string.paused), color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Black, style = ShadowText)
             Spacer(Modifier.height(24.dp))
-            GameButton("DEVAM ET", onResume, Modifier.width(220.dp))
+            GameButton(stringResource(R.string.resume), onResume, Modifier.width(220.dp))
             Spacer(Modifier.height(12.dp))
-            GameButton("ANA MENÜ", onQuit, Modifier.width(220.dp), color = GameColors.Red, shade = GameColors.RedDark)
+            GameButton(stringResource(R.string.main_menu), onQuit, Modifier.width(220.dp), color = GameColors.Red, shade = GameColors.RedDark)
             Spacer(Modifier.height(8.dp))
-            Text("Çıkarsan bu koşudaki altınlar kaybolur", color = GameColors.TextDim, fontSize = 12.sp)
+            Text(stringResource(R.string.quit_warning), color = GameColors.TextDim, fontSize = 12.sp)
         }
     }
 }

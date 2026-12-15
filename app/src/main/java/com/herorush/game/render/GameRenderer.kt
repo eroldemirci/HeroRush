@@ -35,8 +35,9 @@ import kotlin.math.sin
  * the "ghost" HP value). Everything inside the world transform is in world units; texts are drawn
  * afterwards in screen pixels so they keep a constant physical size on every phone.
  */
-class GameRenderer(private val textMeasurer: TextMeasurer) {
-    private val heroPainter = HeroPainter()
+class GameRenderer(private val textMeasurer: TextMeasurer, heroId: String, capeColor: Int) {
+    private val heroLook = HeroLooks.of(heroId)
+    private val heroPainter = HeroPainter(heroLook, HeroLooks.cape(capeColor))
     private val enemyPainter = EnemyPainter()
 
     private var bgTheme: ChapterTheme? = null
@@ -56,7 +57,7 @@ class GameRenderer(private val textMeasurer: TextMeasurer) {
         style(19, Color(0xFF69F0AE)),
     )
 
-    private val orbCore = Color(0xFF7DF9FF)
+    private val orbCore = heroLook.orb // projectiles share the hero's orb colour
     private val coinGold = Color(0xFFFFC94A)
     private val coinRim = Color(0xFFB8860B)
     private val danger = Color(0xFFFF5A5A)

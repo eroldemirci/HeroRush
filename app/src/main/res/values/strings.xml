@@ -1,4 +1,161 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (default) UI text. Every string here must also exist in values-tr/strings.xml,
+    except names that are the same in every language (marked translatable="false").
+    Game data names follow the id: item_<id>, upgrade_<id>, hero_<id>, hero_<id>_tagline.
+-->
 <resources>
-    <string name="app_name">HeroRush</string>
+    <string name="app_name" translatable="false">HeroRush</string>
+
+    <!-- Menu tabs -->
+    <string name="tab_battle">Battle</string>
+    <string name="tab_heroes">Heroes</string>
+    <string name="tab_upgrades">Upgrades</string>
+    <string name="tab_bag">Bag</string>
+
+    <!-- Common -->
+    <string name="level_short">Lv.%1$d</string>
+    <string name="max_level">MAX</string>
+    <string name="main_menu">MAIN MENU</string>
+    <string name="stage_title">Stage %1$s</string>
+    <string name="percent_value">%1$s%%</string>
+    <string name="per_second_value">%1$s/s</string>
+    <string name="bonus_line">%1$s %2$s</string>
+
+    <!-- Battle tab -->
+    <string name="chapter_title">CHAPTER %1$d</string>
+    <string name="boss_tag">👑 BOSS</string>
+    <plurals name="wave_count">
+        <item quantity="one">%d wave</item>
+        <item quantity="other">%d waves</item>
+    </plurals>
+    <string name="stage_info">%1$s · reward %2$s coins</string>
+    <string name="recommended">Recommended</string>
+    <string name="fight">FIGHT!</string>
+
+    <!-- Chapter themes -->
+    <string name="theme_meadow">Green Meadow</string>
+    <string name="theme_desert">Crimson Desert</string>
+    <string name="theme_glacier">Frost Valley</string>
+    <string name="theme_volcano">Lava Mountain</string>
+
+    <!-- Upgrades tab -->
+    <string name="hero_stats_title">HERO</string>
+    <string name="hero_summary">DPS %1$s · Effective HP %2$s</string>
+    <string name="defense_reduction">Defense reduces damage by %1$s</string>
+
+    <!-- Stats -->
+    <string name="stat_attack">Attack</string>
+    <string name="stat_defense">Defense</string>
+    <string name="stat_attack_speed">Attack Speed</string>
+    <string name="stat_max_hp">HP</string>
+    <string name="stat_crit_chance">Crit Chance</string>
+    <string name="stat_crit_damage">Crit Damage</string>
+    <string name="stat_coin_bonus">Coin Bonus</string>
+
+    <!-- Meta upgrades -->
+    <string name="upgrade_power">Brute Strength</string>
+    <string name="upgrade_defense">Steel Skin</string>
+    <string name="upgrade_attack_speed">Nimble Hands</string>
+    <string name="upgrade_vitality">Vitality</string>
+    <string name="upgrade_crit_chance">Keen Eye</string>
+    <string name="upgrade_crit_damage">Deadly Blow</string>
+    <string name="upgrade_greed">Treasure Hunter</string>
+
+    <!-- Bag tab -->
+    <string name="equipped_title">EQUIPPED</string>
+    <string name="bag_title">BAG (%1$d)</string>
+    <string name="item_meta">%1$s · %2$s · Lv.%3$d/%4$d</string>
+    <string name="power_diff">Power %1$s</string>
+    <string name="equip">EQUIP</string>
+    <string name="sell">SELL +%1$s</string>
+
+    <!-- Rarities and slots -->
+    <string name="rarity_common">Common</string>
+    <string name="rarity_rare">Rare</string>
+    <string name="rarity_epic">Epic</string>
+    <string name="rarity_legendary">Legendary</string>
+    <string name="slot_weapon">Weapon</string>
+    <string name="slot_armor">Armor</string>
+    <string name="slot_ring">Ring</string>
+
+    <!-- Items -->
+    <string name="item_sling">Slingshot</string>
+    <string name="item_hunter_bow">Hunter Bow</string>
+    <string name="item_star_staff">Star Staff</string>
+    <string name="item_leather_vest">Leather Vest</string>
+    <string name="item_iron_plate">Iron Breastplate</string>
+    <string name="item_dragon_scale">Dragon Scale</string>
+    <string name="item_lucky_ring">Lucky Ring</string>
+    <string name="item_gold_seal">Golden Seal</string>
+    <string name="item_fury_band">Fury Band</string>
+
+    <!-- Battle screen -->
+    <string name="wave_banner">WAVE %1$d/%2$d</string>
+    <string name="boss_incoming">BOSS INCOMING!</string>
+    <string name="get_ready">Get ready!</string>
+    <string name="paused">PAUSED</string>
+    <string name="resume">RESUME</string>
+    <string name="quit_warning">Quit now and you lose the coins from this run</string>
+    <string name="wave_cleared">WAVE CLEARED!</string>
+    <string name="pick_a_power">Pick a power</string>
+    <string name="victory">VICTORY!</string>
+    <string name="defeat">DEFEATED</string>
+    <plurals name="enemy_count">
+        <item quantity="one">%d enemy</item>
+        <item quantity="other">%d enemies</item>
+    </plurals>
+    <string name="result_summary">Stage %1$s · %2$s</string>
+    <string name="first_clear_bonus">First clear bonus: +%1$s</string>
+    <string name="replay_reward">Replay reward: +%1$s</string>
+    <string name="new_item">NEW ITEM!</string>
+    <string name="power_compare">Recommended power: %1$s\nYour power: %2$s</string>
+    <string name="next_stage">NEXT STAGE</string>
+    <string name="power_up">POWER UP</string>
+    <string name="play_again">PLAY AGAIN</string>
+
+    <!-- Run perks -->
+    <string name="perk_power_shot">Power Shot</string>
+    <string name="perk_power_shot_desc" formatted="false">+25% damage</string>
+    <string name="perk_rapid_fire">Rapid Fire</string>
+    <string name="perk_rapid_fire_desc" formatted="false">+20% attack speed</string>
+    <string name="perk_multishot">Multishot</string>
+    <string name="perk_multishot_desc">+1 projectile</string>
+    <string name="perk_pierce">Piercing Arrow</string>
+    <string name="perk_pierce_desc">Projectiles pierce +1 enemy</string>
+    <string name="perk_lucky">Lucky Eye</string>
+    <string name="perk_lucky_desc" formatted="false">+10% crit chance</string>
+    <string name="perk_second_wind">Second Wind</string>
+    <string name="perk_second_wind_desc" formatted="false">Heal 40% HP, +10% max HP</string>
+    <string name="perk_frost">Frost Aura</string>
+    <string name="perk_frost_desc" formatted="false">Enemies move 15% slower</string>
+
+    <!-- Heroes tab -->
+    <string name="heroes_title">HEROES</string>
+    <string name="heroes_note">Looks only: every hero has the same power.</string>
+    <string name="cape_color">Cape colour</string>
+    <string name="select">SELECT</string>
+    <string name="selected">SELECTED</string>
+
+    <!-- Heroes: names are the same in every language -->
+    <string name="hero_arin" translatable="false">Arin</string>
+    <string name="hero_lyra" translatable="false">Lyra</string>
+    <string name="hero_kai" translatable="false">Kai</string>
+    <string name="hero_mira" translatable="false">Mira</string>
+    <string name="hero_zeph" translatable="false">Zeph</string>
+    <string name="hero_nova" translatable="false">Nova</string>
+    <string name="hero_arin_tagline">Orb knight in shining armor</string>
+    <string name="hero_lyra_tagline">Star-gazing apprentice mage</string>
+    <string name="hero_kai_tagline">Quiet ranger of the deep woods</string>
+    <string name="hero_mira_tagline">Fearless winged guardian</string>
+    <string name="hero_zeph_tagline">The shadow that strikes first</string>
+    <string name="hero_nova_tagline">Princess of the falling stars</string>
+
+    <!-- Settings -->
+    <string name="settings_title">SETTINGS</string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_turkish" translatable="false">Türkçe</string>
+    <string name="close">CLOSE</string>
 </resources>

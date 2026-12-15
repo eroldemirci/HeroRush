@@ -35,9 +35,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.herorush.game.R
 import com.herorush.game.progression.ItemMath
 import com.herorush.game.progression.ItemSlot
 import com.herorush.game.progression.OwnedItem
@@ -49,6 +51,9 @@ import com.herorush.game.ui.components.ItemTile
 import com.herorush.game.ui.components.ShadowText
 import com.herorush.game.ui.components.compact
 import com.herorush.game.ui.components.rarityColor
+import com.herorush.game.ui.i18n.describeModifier
+import com.herorush.game.ui.i18n.itemName
+import com.herorush.game.ui.i18n.nameRes
 import com.herorush.game.ui.theme.GameColors
 
 @Composable
@@ -69,7 +74,7 @@ fun InventoryTab(
     }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-        Text("KUŞANILANLAR", color = GameColors.Gold, fontSize = 16.sp, fontWeight = FontWeight.Black, style = ShadowText)
+        Text(stringResource(R.string.equipped_title), color = GameColors.Gold, fontSize = 16.sp, fontWeight = FontWeight.Black, style = ShadowText)
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             ItemSlot.entries.forEach { slot ->
@@ -86,12 +91,12 @@ fun InventoryTab(
                             contentAlignment = Alignment.Center,
                         ) { Text("+", color = GameColors.Stroke, fontSize = 30.sp) }
                     }
-                    Text(slot.label, color = GameColors.TextDim, fontSize = 12.sp)
+                    Text(stringResource(slot.nameRes()), color = GameColors.TextDim, fontSize = 12.sp)
                 }
             }
         }
         Spacer(Modifier.height(12.dp))
-        Text("ÇANTA (${profile.inventory.size})", color = GameColors.Gold, fontSize = 16.sp, fontWeight = FontWeight.Black, style = ShadowText)
+        Text(stringResource(R.string.bag_title, profile.inventory.size), color = GameColors.Gold, fontSize = 16.sp, fontWeight = FontWeight.Black, style = ShadowText)
         Spacer(Modifier.height(8.dp))
         LazyVerticalGrid(
             columns = GridCells.Adaptive(76.dp),
@@ -152,12 +157,12 @@ private fun ItemDetail(item: OwnedItem, profile: PlayerProfile, onEquip: () -> U
             ItemTile(item, size = 64.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(item.def.name, color = color, fontSize = 18.sp, fontWeight = FontWeight.Black)
-                Text("${item.rarity.label} · ${item.def.slot.label} · Sv.${item.level}/${item.rarity.maxLevel}", color = GameColors.TextDim, fontSize = 13.sp)
+                Text(itemName(item.defId), color = color, fontSize = 18.sp, fontWeight = FontWeight.Black)
+                Text(stringResource(R.string.item_meta, stringResource(item.rarity.nameRes()), stringResource(item.def.slot.nameRes()), item.level, item.rarity.maxLevel), color = GameColors.TextDim, fontSize = 13.sp)
                 if (!equipped) {
                     val diff = powerWith - powerNow
                     Text(
-                        (if (diff >= 0) "Güç +" else "Güç ") + diff,
+                        stringResource(R.string.power_diff, if (diff >= 0) "+$diff" else "$diff"),
                         color = if (diff >= 0) GameColors.Green else GameColors.Red, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                     )
                 }
@@ -168,14 +173,14 @@ private fun ItemDetail(item: OwnedItem, profile: PlayerProfile, onEquip: () -> U
         val next = if (item.isMaxLevel) null else ItemMath.modifiers(item, item.level + 1)
         now.forEachIndexed { i, m ->
             Row {
-                Text(m.describe(), color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                next?.get(i)?.let { Text("→ " + it.describe(), color = GameColors.Green, fontSize = 13.sp) }
+                Text(describeModifier(m), color = Color.White, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                next?.get(i)?.let { Text("→ " + describeModifier(it), color = GameColors.Green, fontSize = 13.sp) }
             }
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!equipped) {
-                GameButton("KUŞAN", onEquip, Modifier.weight(1f), color = GameColors.Blue, shade = GameColors.BlueDark)
+                GameButton(stringResource(R.string.equip), onEquip, Modifier.weight(1f), color = GameColors.Blue, shade = GameColors.BlueDark)
             }
             if (upgradeCost != null) {
                 GameButton(
@@ -185,7 +190,7 @@ private fun ItemDetail(item: OwnedItem, profile: PlayerProfile, onEquip: () -> U
                 )
             }
             if (!equipped) {
-                GameButton("SAT +" + ItemMath.sellValue(item).compact(), onSell, Modifier.weight(1f), color = GameColors.Red, shade = GameColors.RedDark, fontSize = 13.sp)
+                GameButton(stringResource(R.string.sell, ItemMath.sellValue(item).compact()), onSell, Modifier.weight(1f), color = GameColors.Red, shade = GameColors.RedDark, fontSize = 13.sp)
             }
         }
     }
